@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TodoFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 屏幕阅读器实时公告区（不可见） -->
+  <div id="sr-announce" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+  <div class="app-wrapper">
+
+    <!-- 顶部工具栏 -->
+    <header class="topbar" role="banner">
+      <span class="app-logo">✅ TodoFlow</span>
+      <div class="topbar-actions" role="toolbar" aria-label="视图与操作工具栏">
+        <input type="text" class="search-input" id="search-input"
+               placeholder="🔍 搜索任务…"
+               role="searchbox"
+               aria-label="搜索任务" />
+        <button class="view-btn active" id="btn-list-view"
+                aria-pressed="true"
+                aria-label="列表视图">📋 列表</button>
+        <button class="view-btn"        id="btn-board-view"
+                aria-pressed="false"
+                aria-label="看板视图">🗂 看板</button>
+        <button class="shortcuts-hint" id="btn-shortcuts"
+                title="查看快捷键 (快捷键: ?)"
+                aria-label="查看键盘快捷键帮助">⌨️</button>
+      </div>
+    </header>
+
+    <!-- 过滤栏 -->
+    <div class="filter-bar" id="filter-bar" role="group" aria-label="任务过滤选项">
+      <span class="filter-label" id="filter-priority-label">优先级：</span>
+      <button class="filter-btn active" data-filter-type="priority" data-filter-value="all"
+              aria-pressed="true"  aria-describedby="filter-priority-label">全部</button>
+      <button class="filter-btn" data-filter-type="priority" data-filter-value="high"
+              aria-pressed="false" aria-describedby="filter-priority-label">🔴 高</button>
+      <button class="filter-btn" data-filter-type="priority" data-filter-value="medium"
+              aria-pressed="false" aria-describedby="filter-priority-label">🟡 中</button>
+      <button class="filter-btn" data-filter-type="priority" data-filter-value="low"
+              aria-pressed="false" aria-describedby="filter-priority-label">🟢 低</button>
+
+      <span class="filter-sep" role="separator"></span>
+      <span class="filter-label" id="filter-status-label">状态：</span>
+      <button class="filter-btn active" data-filter-type="status" data-filter-value="all"
+              aria-pressed="true"  aria-describedby="filter-status-label">全部</button>
+      <button class="filter-btn" data-filter-type="status" data-filter-value="todo"
+              aria-pressed="false" aria-describedby="filter-status-label">待办</button>
+      <button class="filter-btn" data-filter-type="status" data-filter-value="in_progress"
+              aria-pressed="false" aria-describedby="filter-status-label">进行中</button>
+      <button class="filter-btn" data-filter-type="status" data-filter-value="done"
+              aria-pressed="false" aria-describedby="filter-status-label">已完成</button>
+    </div>
+
+    <!-- 任务输入区 -->
+    <section class="input-section" aria-label="添加新任务">
+      <form class="add-task-form" id="add-task-form">
+        <input type="text" class="task-title-input" id="task-title-input"
+               placeholder="添加新任务… (快捷键: N)"
+               autocomplete="off"
+               aria-label="任务标题" />
+        <select class="priority-select" id="priority-select" aria-label="优先级">
+          <option value="high">🔴 高</option>
+          <option value="medium" selected>🟡 中</option>
+          <option value="low">🟢 低</option>
+        </select>
+        <input type="date" id="due-date-input" class="due-date-input" aria-label="截止日期" />
+        <button type="submit" class="btn-add" aria-label="添加任务">＋ 添加</button>
+      </form>
+    </section>
+
+    <!-- 主内容区 -->
+    <main class="main-content" role="main">
+
+      <section class="list-view" id="list-view" aria-label="任务列表">
+        <ul class="task-list" id="task-list"
+            role="list"
+            aria-label="任务项目列表"
+            aria-description="可使用 Alt+↑↓ 键盘快捷键重新排序任务"></ul>
+      </section>
+
+      <section class="board-view" id="board-view" style="display:none" aria-label="看板视图">
+        <div class="board-columns">
+          <div class="board-col" id="col-todo" data-status="todo"
+               role="region" aria-label="待办任务列">
+            <div class="board-col-header">
+              <span>📋 待办</span>
+              <span class="col-count" id="col-count-todo" aria-live="polite">0</span>
+            </div>
+            <ul class="board-task-list" id="board-list-todo" role="list"
+                aria-label="待办任务，可拖入或使用 Alt+← Alt+→ 改变列"></ul>
+          </div>
+          <div class="board-col" id="col-inprogress" data-status="in_progress"
+               role="region" aria-label="进行中任务列">
+            <div class="board-col-header">
+              <span>🔄 进行中</span>
+              <span class="col-count" id="col-count-inprogress" aria-live="polite">0</span>
+            </div>
+            <ul class="board-task-list" id="board-list-inprogress" role="list"
+                aria-label="进行中任务"></ul>
+          </div>
+          <div class="board-col" id="col-done" data-status="done"
+               role="region" aria-label="已完成任务列">
+            <div class="board-col-header">
+              <span>✅ 已完成</span>
+              <span class="col-count" id="col-count-done" aria-live="polite">0</span>
+            </div>
+            <ul class="board-task-list" id="board-list-done" role="list"
+                aria-label="已完成任务"></ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="statusbar" role="status" aria-label="任务统计" aria-live="polite">
+      <span id="stat-todo">待办：0</span>
+      <span id="stat-inprogress">进行中：0</span>
+      <span id="stat-done">已完成：0</span>
+    </footer>
+
+  </div>
+
+  <!-- 编辑面板 -->
+  <div class="edit-panel-overlay" id="edit-panel-overlay" style="display:none"
+       role="presentation"></div>
+  <aside class="edit-panel" id="edit-panel" style="display:none"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="panel-title-heading">
+    <div class="panel-header">
+      <h2 class="panel-title" id="panel-title-heading">编辑任务</h2>
+      <button class="panel-close" id="panel-close" aria-label="关闭编辑面板">✕</button>
+    </div>
+    <div class="panel-body">
+      <label class="panel-label" for="panel-title">标题</label>
+      <input type="text" class="panel-input" id="panel-title" aria-required="true" />
+
+      <label class="panel-label" for="panel-desc">描述</label>
+      <textarea class="panel-textarea" id="panel-desc" placeholder="可选详情…"></textarea>
+
+      <label class="panel-label">状态</label>
+      <div class="status-buttons" id="status-buttons" role="group" aria-label="选择任务状态">
+        <button class="status-btn" data-status="todo"
+                aria-pressed="false">📋 待办</button>
+        <button class="status-btn" data-status="in_progress"
+                aria-pressed="false">🔄 进行中</button>
+        <button class="status-btn" data-status="done"
+                aria-pressed="false">✅ 已完成</button>
+      </div>
+
+      <label class="panel-label">优先级</label>
+      <div class="priority-buttons" id="priority-buttons" role="group" aria-label="选择任务优先级">
+        <button class="priority-btn" data-priority="high"
+                aria-pressed="false">🔴 高</button>
+        <button class="priority-btn" data-priority="medium"
+                aria-pressed="false">🟡 中</button>
+        <button class="priority-btn" data-priority="low"
+                aria-pressed="false">🟢 低</button>
+      </div>
+
+      <label class="panel-label" for="panel-due">截止日期</label>
+      <input type="date" class="panel-input" id="panel-due" />
+
+      <label class="panel-label" for="panel-tags">标签</label>
+      <input type="text" class="panel-input" id="panel-tags"
+             placeholder="用逗号分隔"
+             aria-describedby="panel-tags-hint" />
+      <p id="panel-tags-hint" class="panel-hint">多个标签请用英文逗号分隔，例如：工作, 重要</p>
+    </div>
+    <div class="panel-footer">
+      <button class="btn-panel-save" id="btn-panel-save">保存</button>
+      <button class="btn-panel-delete" id="btn-panel-delete"
+              aria-label="删除此任务">删除任务</button>
+    </div>
+  </aside>
+
+  <!-- 快捷键帮助面板 -->
+  <div class="shortcuts-overlay" id="shortcuts-overlay" style="display:none"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="shortcuts-title">
+    <div class="shortcuts-panel">
+      <h3 id="shortcuts-title">⌨️ 键盘快捷键</h3>
+      <table class="shortcuts-table" role="table" aria-label="快捷键列表">
+        <thead>
+          <tr><th scope="col">按键</th><th scope="col">功能</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>N</kbd></td><td>新建任务（聚焦输入框）</td></tr>
+          <tr><td><kbd>/</kbd></td><td>聚焦搜索框</td></tr>
+          <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>上下移动选中任务</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd></td><td>列表视图中向上/向下移动任务顺序</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>←</kbd> <kbd>→</kbd></td><td>看板视图中切换任务所在列</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>打开选中任务编辑面板</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>关闭面板 / 取消选中</td></tr>
+          <tr><td><kbd>D</kbd></td><td>标记选中任务为已完成</td></tr>
+          <tr><td><kbd>?</kbd></td><td>显示 / 隐藏此帮助</td></tr>
+        </tbody>
+      </table>
+      <button class="shortcuts-close" id="shortcuts-close"
+              aria-label="关闭快捷键帮助">关闭</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TodoFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- 顶部工具栏 -->
+    <header class="topbar">
+      <span class="app-logo">✅ TodoFlow</span>
+
+      <div class="topbar-actions">
+        <input type="text" class="search-input" id="search-input" placeholder="🔍 搜索任务…" />
+        <button class="view-btn" id="btn-list-view"  title="列表视图">📋 列表</button>
+        <button class="view-btn" id="btn-board-view" title="看板视图">🗂 看板</button>
+      </div>
+    </header>
+
+    <!-- 任务输入区 -->
+    <section class="input-section">
+      <form class="add-task-form" id="add-task-form">
+        <input type="text" class="task-title-input" id="task-title-input"
+               placeholder="添加新任务…" autocomplete="off" />
+        <button type="submit" class="btn-add">＋ 添加</button>
+      </form>
+    </section>
+
+    <!-- 主内容区（两种视图共用一个容器，JS 切换显示）-->
+    <main class="main-content">
+
+      <!-- 列表视图 -->
+      <section class="list-view" id="list-view">
+        <ul class="task-list" id="task-list">
+          <!-- 动态生成任务卡片 -->
+        </ul>
+      </section>
+
+      <!-- 看板视图（iter-2 才填充内容）-->
+      <section class="board-view" id="board-view" style="display:none">
+        <div class="board-columns">
+          <!-- 三列：待办 / 进行中 / 已完成 -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 底部状态栏 -->
+    <footer class="statusbar" id="statusbar">
+      <span id="stat-todo">待办：0</span>
+      <span id="stat-inprogress">进行中：0</span>
+      <span id="stat-done">已完成：0</span>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

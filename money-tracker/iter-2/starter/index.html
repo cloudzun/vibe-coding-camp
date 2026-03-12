@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的记账本</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- 页面标题 -->
+        <h1>我的记账本 💰</h1>
+
+        <!-- 记账表单区域 -->
+        <div class="card form-section">
+            <h2>记一笔</h2>
+            <form id="record-form">
+
+                <!-- 金额输入 -->
+                <div class="form-group">
+                    <label for="amount">金额（元）</label>
+                    <input type="number" id="amount" placeholder="请输入金额，例如：28.5" min="0.01" step="0.01">
+                </div>
+
+                <!-- 分类下拉 -->
+                <div class="form-group">
+                    <label for="category">分类</label>
+                    <select id="category">
+                        <option value="">请选择分类</option>
+                        <option value="餐饮">🍜 餐饮</option>
+                        <option value="交通">🚌 交通</option>
+                        <option value="购物">🛍️ 购物</option>
+                        <option value="娱乐">🎮 娱乐</option>
+                        <option value="其他">📦 其他</option>
+                    </select>
+                </div>
+
+                <!-- 日期选择 -->
+                <div class="form-group">
+                    <label for="date">日期</label>
+                    <input type="date" id="date">
+                </div>
+
+                <!-- 备注输入（可选） -->
+                <div class="form-group">
+                    <label for="note">备注（可选）</label>
+                    <input type="text" id="note" placeholder="例如：午餐、打车上班">
+                </div>
+
+                <button type="submit" class="btn-primary">记一笔 ✏️</button>
+            </form>
+        </div>
+
+        <!-- 记录列表区域（目前为空，Iteration 2 会在这里显示数据） -->
+        <div class="card list-section">
+            <h2>记账记录</h2>
+            <ul id="record-list">
+                <!-- 记录将在 Iteration 2 动态生成 -->
+            </ul>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

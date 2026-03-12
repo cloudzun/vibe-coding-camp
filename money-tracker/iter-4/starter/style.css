@@ -1,0 +1,250 @@
+/* ============================================================
+   style.css — 我的记账本
+   Iteration 3：图表、汇总条、双栏布局、界面美化
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', '微软雅黑', sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #2c5364;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+
+h2 {
+    color: #444;
+    margin-bottom: 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-bottom: 2px solid #e8edf2;
+    padding-bottom: 10px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(44, 83, 100, 0.08);
+}
+
+/* ── 本月汇总横条（Iteration 3 新增）──────────────────────── */
+
+/* 三个数字并排显示的汇总栏 */
+.summary-bar {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.summary-item {
+    flex: 1;
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(44, 83, 100, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.summary-label {
+    font-size: 0.8rem;
+    color: #999;
+    letter-spacing: 1px;
+}
+
+/* 金额数字用大字体显示，配不同颜色 */
+.summary-amount {
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+}
+
+/* 收入：绿色 */
+.income .summary-amount { color: #27ae60; }
+
+/* 支出：红色 */
+.expense .summary-amount { color: #e74c3c; }
+
+/* 结余：蓝色（也可能是红色，用 JS 动态设置） */
+.balance .summary-amount { color: #2980b9; }
+
+/* ── 图表 + 表单双栏布局（Iteration 3 新增）──────────────── */
+
+.top-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+/* 图表区域占左侧 40%，表单占右侧 60% */
+.chart-section {
+    flex: 0 0 40%;
+}
+
+.form-section {
+    flex: 1;
+}
+
+/* 图表画布的容器，限制高度防止过大 */
+.chart-wrapper {
+    position: relative;
+    height: 200px;
+}
+
+/* 没有数据时的提示文字 */
+.chart-empty {
+    text-align: center;
+    color: #bbb;
+    padding: 60px 0;
+    font-size: 0.9rem;
+}
+
+/* ── 表单样式（与 Iteration 2 相同）──────────────────────── */
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+    font-size: 0.85rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid #dde2e8;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #333;
+    background: #fafbfc;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2c5364;
+    box-shadow: 0 0 0 3px rgba(44, 83, 100, 0.12);
+    background: #fff;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 11px;
+    background-color: #2c5364;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover { background-color: #1a3a45; }
+.btn-primary:active { transform: scale(0.98); }
+
+/* ── 记录列表（与 Iteration 2 相同）──────────────────────── */
+
+#record-list { list-style: none; }
+
+.list-section { margin-bottom: 0; }
+
+.empty-tip {
+    text-align: center;
+    color: #aaa;
+    padding: 20px 0;
+    font-size: 0.9rem;
+}
+
+.record-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f4f8;
+}
+
+.record-item:last-child { border-bottom: none; }
+
+.record-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.record-category { font-weight: 600; color: #2c5364; font-size: 0.95rem; }
+.record-note { color: #888; font-size: 0.82rem; }
+.record-date { color: #bbb; font-size: 0.78rem; }
+
+.record-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.record-amount {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #e74c3c;
+    font-family: 'Courier New', monospace;
+}
+
+/* 收入记录的金额显示绿色 */
+.record-amount.income { color: #27ae60; }
+
+.btn-delete {
+    padding: 4px 9px;
+    background: transparent;
+    color: #cc4444;
+    border: 1px solid #cc4444;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #cc4444;
+    color: #fff;
+}
+
+/* ── 响应式：小屏幕恢复单栏布局 ──────────────────────────── */
+@media (max-width: 680px) {
+    .top-row { flex-direction: column; }
+    .chart-section { flex: none; width: 100%; }
+    .summary-bar { flex-direction: column; }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的日记本</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- 左侧边栏：日记列表 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="app-title">📓 日记本</h1>
+        <button class="btn-new" id="btn-new">新建日记</button>
+      </div>
+      <ul class="entry-list" id="entry-list">
+        <!-- JavaScript 动态生成 -->
+      </ul>
+    </aside>
+
+    <!-- 右侧主区域：编辑器 + 预览 -->
+    <main class="main-panel">
+
+      <!-- 空状态（没有选中日记时显示）-->
+      <div class="empty-state" id="empty-state">
+        <p>点击左侧"新建日记"开始记录</p>
+      </div>
+
+      <!-- 编辑区（选中日记后显示）-->
+      <div class="editor-area" id="editor-area" style="display:none">
+
+        <!-- 标题 -->
+        <input type="text" class="entry-title" id="entry-title" placeholder="日记标题…" />
+
+        <!-- 工具栏：日期 + 保存 + 删除 -->
+        <div class="editor-toolbar">
+          <input type="date" id="entry-date" />
+          <div class="toolbar-actions">
+            <button class="btn-save"   id="btn-save">保存</button>
+            <button class="btn-delete" id="btn-delete">删除</button>
+          </div>
+        </div>
+
+        <!-- 编辑 / 预览切换 Tabs -->
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="edit">编辑</button>
+          <button class="tab-btn"        data-tab="preview">预览</button>
+        </div>
+
+        <!-- 编辑面板 -->
+        <div class="tab-panel" id="tab-edit">
+          <textarea id="entry-content" placeholder="用 Markdown 写你的日记…"></textarea>
+        </div>
+
+        <!-- 预览面板（iter-2 实现）-->
+        <div class="tab-panel" id="tab-preview" style="display:none">
+          <div class="preview-content" id="preview-content">
+            <p style="color:#bbb">Markdown 预览将在 Iteration 2 实现</p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

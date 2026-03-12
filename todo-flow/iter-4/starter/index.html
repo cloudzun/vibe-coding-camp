@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TodoFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- 顶部工具栏 -->
+    <header class="topbar">
+      <span class="app-logo">✅ TodoFlow</span>
+      <div class="topbar-actions">
+        <input type="text" class="search-input" id="search-input" placeholder="🔍 搜索任务…" />
+        <button class="view-btn active" id="btn-list-view">📋 列表</button>
+        <button class="view-btn"        id="btn-board-view">🗂 看板</button>
+        <button class="shortcuts-hint" id="btn-shortcuts" title="查看快捷键">⌨️</button>
+      </div>
+    </header>
+
+    <!-- 过滤栏 -->
+    <div class="filter-bar" id="filter-bar">
+      <span class="filter-label">优先级：</span>
+      <button class="filter-btn active" data-filter-type="priority" data-filter-value="all">全部</button>
+      <button class="filter-btn" data-filter-type="priority" data-filter-value="high">🔴 高</button>
+      <button class="filter-btn" data-filter-type="priority" data-filter-value="medium">🟡 中</button>
+      <button class="filter-btn" data-filter-type="priority" data-filter-value="low">🟢 低</button>
+
+      <span class="filter-sep"></span>
+      <span class="filter-label">状态：</span>
+      <button class="filter-btn active" data-filter-type="status" data-filter-value="all">全部</button>
+      <button class="filter-btn" data-filter-type="status" data-filter-value="todo">待办</button>
+      <button class="filter-btn" data-filter-type="status" data-filter-value="in_progress">进行中</button>
+      <button class="filter-btn" data-filter-type="status" data-filter-value="done">已完成</button>
+    </div>
+
+    <!-- 任务输入区 -->
+    <section class="input-section">
+      <form class="add-task-form" id="add-task-form">
+        <input type="text" class="task-title-input" id="task-title-input"
+               placeholder="添加新任务… (快捷键: N)" autocomplete="off" />
+        <select class="priority-select" id="priority-select">
+          <option value="high">🔴 高</option>
+          <option value="medium" selected>🟡 中</option>
+          <option value="low">🟢 低</option>
+        </select>
+        <input type="date" id="due-date-input" class="due-date-input" />
+        <button type="submit" class="btn-add">＋ 添加</button>
+      </form>
+    </section>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+
+      <section class="list-view" id="list-view">
+        <ul class="task-list" id="task-list"></ul>
+      </section>
+
+      <section class="board-view" id="board-view" style="display:none">
+        <div class="board-columns">
+          <div class="board-col" id="col-todo" data-status="todo" role="region" aria-label="待办任务">
+            <div class="board-col-header">
+              <span>📋 待办</span>
+              <span class="col-count" id="col-count-todo">0</span>
+            </div>
+            <ul class="board-task-list" id="board-list-todo"></ul>
+          </div>
+          <div class="board-col" id="col-inprogress" data-status="in_progress" role="region" aria-label="进行中任务">
+            <div class="board-col-header">
+              <span>🔄 进行中</span>
+              <span class="col-count" id="col-count-inprogress">0</span>
+            </div>
+            <ul class="board-task-list" id="board-list-inprogress"></ul>
+          </div>
+          <div class="board-col" id="col-done" data-status="done" role="region" aria-label="已完成任务">
+            <div class="board-col-header">
+              <span>✅ 已完成</span>
+              <span class="col-count" id="col-count-done">0</span>
+            </div>
+            <ul class="board-task-list" id="board-list-done"></ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="statusbar">
+      <span id="stat-todo">待办：0</span>
+      <span id="stat-inprogress">进行中：0</span>
+      <span id="stat-done">已完成：0</span>
+    </footer>
+
+  </div>
+
+  <!-- 编辑面板 -->
+  <div class="edit-panel-overlay" id="edit-panel-overlay" style="display:none"></div>
+  <aside class="edit-panel" id="edit-panel" style="display:none">
+    <div class="panel-header">
+      <h2 class="panel-title">编辑任务</h2>
+      <button class="panel-close" id="panel-close">✕</button>
+    </div>
+    <div class="panel-body">
+      <label class="panel-label">标题</label>
+      <input type="text" class="panel-input" id="panel-title" />
+      <label class="panel-label">描述</label>
+      <textarea class="panel-textarea" id="panel-desc" placeholder="可选详情…"></textarea>
+      <label class="panel-label">状态</label>
+      <div class="status-buttons" id="status-buttons">
+        <button class="status-btn" data-status="todo">📋 待办</button>
+        <button class="status-btn" data-status="in_progress">🔄 进行中</button>
+        <button class="status-btn" data-status="done">✅ 已完成</button>
+      </div>
+      <label class="panel-label">优先级</label>
+      <div class="priority-buttons" id="priority-buttons">
+        <button class="priority-btn" data-priority="high">🔴 高</button>
+        <button class="priority-btn" data-priority="medium">🟡 中</button>
+        <button class="priority-btn" data-priority="low">🟢 低</button>
+      </div>
+      <label class="panel-label">截止日期</label>
+      <input type="date" class="panel-input" id="panel-due" />
+      <label class="panel-label">标签</label>
+      <input type="text" class="panel-input" id="panel-tags" placeholder="用逗号分隔" />
+    </div>
+    <div class="panel-footer">
+      <button class="btn-panel-save" id="btn-panel-save">保存</button>
+      <button class="btn-panel-delete" id="btn-panel-delete">删除任务</button>
+    </div>
+  </aside>
+
+  <!-- 快捷键帮助面板 -->
+  <div class="shortcuts-overlay" id="shortcuts-overlay" style="display:none">
+    <div class="shortcuts-panel">
+      <h3>⌨️ 键盘快捷键</h3>
+      <table class="shortcuts-table">
+        <tr><td><kbd>N</kbd></td><td>新建任务（聚焦输入框）</td></tr>
+        <tr><td><kbd>/</kbd></td><td>聚焦搜索框</td></tr>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>上下移动选中任务</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>打开选中任务编辑面板</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>关闭面板 / 取消选中</td></tr>
+        <tr><td><kbd>D</kbd></td><td>标记选中任务为已完成</td></tr>
+        <tr><td><kbd>?</kbd></td><td>显示 / 隐藏此帮助</td></tr>
+      </table>
+      <button class="shortcuts-close" id="shortcuts-close">关闭</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

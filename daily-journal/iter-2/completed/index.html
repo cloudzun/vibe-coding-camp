@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的日记本</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- 左侧边栏：日记列表 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="app-title">📓 日记本</h1>
+        <button class="btn-new" id="btn-new">新建日记</button>
+      </div>
+      <ul class="entry-list" id="entry-list">
+        <!-- JavaScript 动态生成 -->
+      </ul>
+    </aside>
+
+    <!-- 右侧主区域：编辑器 + 预览 -->
+    <main class="main-panel">
+
+      <!-- 空状态 -->
+      <div class="empty-state" id="empty-state">
+        <p>点击左侧"新建日记"开始记录</p>
+      </div>
+
+      <!-- 编辑区 -->
+      <div class="editor-area" id="editor-area" style="display:none">
+
+        <input type="text" class="entry-title" id="entry-title" placeholder="日记标题…" />
+
+        <div class="editor-toolbar">
+          <input type="date" id="entry-date" />
+          <div class="toolbar-actions">
+            <button class="btn-save"   id="btn-save">保存</button>
+            <button class="btn-delete" id="btn-delete">删除</button>
+          </div>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="edit">编辑</button>
+          <button class="tab-btn"        data-tab="preview">预览</button>
+        </div>
+
+        <div class="tab-panel" id="tab-edit">
+          <textarea id="entry-content" placeholder="用 Markdown 写你的日记…"></textarea>
+        </div>
+
+        <div class="tab-panel" id="tab-preview" style="display:none">
+          <div class="preview-content markdown-body" id="preview-content"></div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- marked.js：Markdown 渲染库 -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

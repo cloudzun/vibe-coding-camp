@@ -1,0 +1,434 @@
+/* ===================================================
+   TodoFlow style.css — Iteration 2：看板 + 编辑面板
+   =================================================== */
+
+/* ==================== CSS 变量 ==================== */
+:root {
+  --bg-page:        #f5f7fa;
+  --bg-surface:     #ffffff;
+  --bg-topbar:      #ffffff;
+  --text-primary:   #2d3748;
+  --text-secondary: #718096;
+  --text-muted:     #a0aec0;
+  --border-color:   #e2e8f0;
+  --primary:        #4299e1;
+  --primary-hover:  #3182ce;
+  --danger:         #fc8181;
+
+  --priority-high:   #fc8181;
+  --priority-medium: #f6e05e;
+  --priority-low:    #68d391;
+
+  --status-todo:        #a0aec0;
+  --status-inprogress:  #63b3ed;
+  --status-done:        #68d391;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ==================== 整体包裹 ==================== */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ==================== 顶部工具栏 ==================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--bg-topbar);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-logo { font-size: 1.15rem; font-weight: 700; }
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+.search-input {
+  padding: 7px 12px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  width: 200px;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--primary); }
+.search-input::placeholder { color: var(--text-muted); }
+
+.view-btn {
+  padding: 7px 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.view-btn:hover, .view-btn.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+
+/* ==================== 任务输入区 ==================== */
+.input-section {
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.add-task-form { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.task-title-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 9px 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.task-title-input:focus { border-color: var(--primary); }
+.task-title-input::placeholder { color: var(--text-muted); }
+
+.priority-select,
+.due-date-input {
+  padding: 9px 10px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  cursor: pointer;
+  outline: none;
+}
+
+.btn-add {
+  padding: 9px 20px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.btn-add:hover { background: var(--primary-hover); }
+
+/* ==================== 主内容区 ==================== */
+.main-content { flex: 1; padding: 16px 20px; }
+
+/* ==================== 列表视图 ==================== */
+.task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: box-shadow 0.15s, border-left-color 0.15s;
+}
+.task-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+/* 左边框颜色跟随优先级 */
+.task-card.priority-high   { border-left-color: var(--priority-high); }
+.task-card.priority-medium { border-left-color: var(--priority-medium); }
+.task-card.priority-low    { border-left-color: var(--priority-low); }
+
+.task-checkbox {
+  width: 20px; height: 20px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-main { flex: 1; min-width: 0; }
+
+.task-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.task-card.is-done .task-title { text-decoration: line-through; color: var(--text-muted); }
+
+.task-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+
+/* 状态标签 */
+.status-badge {
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status-badge.todo        { background: rgba(160,174,192,0.2); color: var(--status-todo); }
+.status-badge.in_progress { background: rgba(99,179,237,0.2);  color: var(--status-inprogress); }
+.status-badge.done        { background: rgba(104,211,145,0.2); color: var(--status-done); }
+
+.task-due-date { font-size: 0.75rem; color: var(--text-muted); }
+
+/* 标签小气泡 */
+.task-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.task-tag {
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  background: rgba(66,153,225,0.1);
+  color: var(--primary);
+}
+
+.btn-delete-task {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); font-size: 1rem; padding: 4px;
+  border-radius: 4px; opacity: 0;
+  transition: color 0.15s, opacity 0.15s;
+}
+.task-card:hover .btn-delete-task { opacity: 1; }
+.btn-delete-task:hover { color: var(--danger); }
+
+.empty-tip {
+  text-align: center; color: var(--text-muted);
+  font-size: 0.95rem; padding: 48px 20px;
+}
+
+/* ==================== 看板视图 ==================== */
+.board-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.board-col {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.board-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.col-count {
+  background: var(--border-color);
+  border-radius: 12px;
+  padding: 1px 8px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.board-task-list {
+  list-style: none;
+  padding: 8px;
+  min-height: 80px;
+  max-height: calc(100vh - 300px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 看板卡片（较紧凑）*/
+.board-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.board-card:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+
+.board-card-title {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+.board-card.is-done .board-card-title { text-decoration: line-through; color: var(--text-muted); }
+
+.board-card-meta { display: flex; gap: 6px; margin-top: 6px; align-items: center; }
+
+/* ==================== 编辑面板 ==================== */
+.edit-panel-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 200;
+}
+
+.edit-panel {
+  position: fixed;
+  top: 0; right: 0;
+  width: 360px;
+  height: 100vh;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-color);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.12);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.panel-title { font-size: 1rem; font-weight: 700; }
+
+.panel-close {
+  background: none; border: none; cursor: pointer;
+  font-size: 1.1rem; color: var(--text-muted); padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+.panel-close:hover { color: var(--text-primary); background: var(--bg-page); }
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: -8px;
+}
+
+.panel-input, .panel-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.panel-input:focus,
+.panel-textarea:focus { border-color: var(--primary); }
+
+.panel-textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+
+/* 状态按钮组 */
+.status-buttons, .priority-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.status-btn, .priority-btn {
+  padding: 6px 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.status-btn:hover, .priority-btn:hover {
+  border-color: var(--primary); color: var(--primary);
+}
+.status-btn.active, .priority-btn.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+
+.panel-footer {
+  display: flex;
+  gap: 8px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-panel-save {
+  flex: 1;
+  padding: 10px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-panel-save:hover { background: var(--primary-hover); }
+
+.btn-panel-delete {
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-panel-delete:hover { color: var(--danger); border-color: var(--danger); }
+
+/* ==================== 底部状态栏 ==================== */
+.statusbar {
+  display: flex;
+  gap: 20px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 700px) {
+  .board-columns { grid-template-columns: 1fr; }
+  .edit-panel { width: 100vw; }
+}
